@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#121212">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Control Taxi</title>
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #1a1a1a;
+      --surface-2: #242424;
+      --border: #262626;
+      --text: #eaeaea;
+      --text-dim: #9a9a9a;
+      --accent: #42b874;
+      --danger: #e05252;
+      --cash: #4caf7a;
+      --tpv: #4da3ff;
+      --app: #c084fc;
+      --subapp: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--bg);
+    }
+
+    /* CABECERA MES */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px 10px;
+      background-color: #141414;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 18px;
+      padding: 6px 12px;
+      cursor: pointer;
+      letter-spacing: -2px;
+    }
+
+    .month-title {
+      font-size: 20px;
+      font-weight: 400;
+      text-transform: lowercase;
+      text-align: center;
+      flex: 1;
+    }
+
+    /* BARRA RESUMEN SUPERIOR (DESLIZABLE) + BOTÓN RESUMEN */
+    .quick-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background-color: #161616;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .quick-stats {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+      flex: 1;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-right: 4px;
+    }
+    .quick-stats::-webkit-scrollbar { display: none; }
+
+    .stat-divider {
+      width: 1px;
+      height: 24px;
+      background-color: #2f2f2f;
+      flex-shrink: 0;
+    }
+
+    .stat-pill {
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .stat-pill span:first-child {
+      font-size: 10px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+    }
+    .stat-pill strong {
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .c-cash { color: var(--cash); }
+    .c-tpv { color: var(--tpv); }
+    .c-app { color: var(--app); }
+    .c-normal { color: #f0f0f0; }
+    .c-subapp { color: var(--subapp); }
+
+    .top-actions {
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.15;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* LISTADO DE VIAJES */
+    #trip-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-dim);
+      padding: 50px 20px;
+      font-size: 14px;
+    }
+
+    .trip-row {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr 0.85fr;
+      align-items: center;
+      padding: 11px 2px;
+      border-bottom: 1px solid #1f1f1f;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .trip-row:active {
+      background-color: #1c1c1c;
+    }
+
+    .trip-date {
+      color: #d6d6d6;
+      font-size: 13.5px;
+    }
+
+    .trip-info {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .trip-origin {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .trip-pay {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #202020;
+    }
+    .pay-Efectivo { color: var(--cash); }
+    .pay-TPV { color: var(--tpv); }
+    .pay-App { color: var(--app); }
+
+    .trip-amount {
+      text-align: right;
+      font-size: 14.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    /* ZONA INFERIOR */
+    .bottom-area {
+      background-color: #121212;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .add-btn-wrap {
+      text-align: center;
+      padding: 10px 16px 6px;
+    }
+
+    .add-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 8px 24px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .add-btn:active {
+      opacity: 0.7;
+    }
+
+    .totals-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 8px 14px 14px;
+      border-top: 1px solid #1d1d1d;
+    }
+
+    .total-box {
+      font-size: 17px;
+      line-height: 1.25;
+    }
+
+    .total-box.right {
+      text-align: right;
+    }
+
+    .total-val {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* MODALES */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 600px;
+      border-radius: 16px 16px 0 0;
+      padding: 18px 16px 24px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-top: 1px solid #303030;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      margin-top: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .amount-input {
+      width: 100%;
+      background: #121212;
+      border: 1px solid #333;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 28px;
+      font-weight: 600;
+      padding: 12px;
+      text-align: center;
+      outline: none;
+    }
+    .amount-input:focus {
+      border-color: var(--accent);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 6px;
+      min-height: 16px;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .chip-grid.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid #333;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 11px 6px;
+      font-size: 14px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip.active {
+      background: rgba(66, 184, 116, 0.18);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .chip.hidden {
+      display: none;
+    }
+
+    .datetime-input {
+      width: 100%;
+      background: #121212;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px;
+      font-size: 14px;
+      color-scheme: dark;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--accent);
+      color: #0b1f13;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: rgba(224, 82, 82, 0.15);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-danger.confirming {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* MODAL RESUMEN Y EXPORTAR */
+    .summary-card {
+      background: #141414;
+      border: 1px solid #282828;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-card h3 {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #222;
+      font-size: 14px;
+    }
+    .sum-row:last-child {
+      border-bottom: none;
+    }
+    .sum-row.total {
+      font-weight: 700;
+      font-size: 15px;
+      padding-top: 10px;
+      border-top: 1px solid #333;
+    }
+
+    .app-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .app-table th, .app-table td {
+      padding: 7px 4px;
+      text-align: right;
+      border-bottom: 1px solid #222;
+    }
+    .app-table th:first-child, .app-table td:first-child {
+      text-align: left;
+    }
+    .app-table th {
+      color: var(--text-dim);
+      font-weight: 500;
+      font-size: 11px;
+    }
+
+    .export-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-export {
+      background: var(--surface-2);
+      border: 1px solid #3a3a3a;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 13px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-export.excel {
+      border-color: #2f8f57;
+      color: #6ce09b;
+    }
+    .btn-export.pdf {
+      border-color: #c94a4a;
+      color: #ff8a8a;
+    }
+
+    /* FORMATO DE IMPRESIÓN / PDF */
+    #print-report {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      #app, .modal-overlay {
+        display: none !important;
+      }
+      #print-report {
+        display: block !important;
+        padding: 16px;
+        font-size: 12px;
+        color: #000;
+      }
+      #print-report h1 {
+        font-size: 18px;
+        margin-bottom: 4px;
+        text-transform: capitalize;
+      }
+      #print-report .p-sub {
+        color: #555;
+        margin-bottom: 16px;
+      }
+      #print-report h2 {
+        font-size: 14px;
+        margin: 16px 0 8px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 3px;
+      }
+      #print-report table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+      }
+      #print-report th, #print-report td {
+        border: 1px solid #ccc;
+        padding: 5px 8px;
+        text-align: left;
+      }
+      #print-report th {
+        background: #f0f0f0;
+      }
+      #print-report .num {
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <!-- CABECERA -->
+  <header>
+    <button class="nav-btn" id="prev-month" aria-label="Mes anterior">&laquo;</button>
+    <div class="month-title" id="month-label"></div>
+    <button class="nav-btn" id="next-month" aria-label="Mes siguiente">&raquo;</button>
+  </header>
+
+  <!-- TOTALIZADORES SUPERIORES + BOTÓN RESUMEN/EXPORTAR -->
+  <div class="quick-bar">
+    <div class="quick-stats" id="open-summary-bar" title="Desliza para ver todas las plataformas">
+      <div class="stat-pill">
+        <span>Efectivo</span>
+        <strong class="c-cash" id="q-cash">€0,00</strong>
+      </div>
+      <div class="stat-pill">
+        <span>TPV</span>
+        <strong class="c-tpv" id="q-tpv">€0,00</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Vía App</span>
+        <strong class="c-app" id="q-app">€0,00</strong>
+      </div>
+
+      <div class="stat-divider"></div>
+
+      <div class="stat-pill">
+        <span>Normal</span>
+        <strong class="c-normal" id="q-normal">€0,00</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Uber</span>
+        <strong class="c-subapp" id="q-uber">€0,00</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Bolt</span>
+        <strong class="c-subapp" id="q-bolt">€0,00</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Cabify</span>
+        <strong class="c-subapp" id="q-cabify">€0,00</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Picmi</span>
+        <strong class="c-subapp" id="q-picmi">€0,00</strong>
+      </div>
+      <div class="stat-pill">
+        <span>Joinup</span>
+        <strong class="c-subapp" id="q-joinup">€0,00</strong>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="mini-btn" id="btn-summary">Resumen<br>Exportar</button>
+    </div>
+  </div>
+
+  <!-- LISTADO DE VIAJES -->
+  <main id="trip-list"></main>
+
+  <!-- PIE: AÑADIR VIAJE + TOTALES -->
+  <footer class="bottom-area">
+    <div class="add-btn-wrap">
+      <button class="add-btn" id="btn-add-trip">AÑADIR VIAJE</button>
+    </div>
+    <div class="totals-footer">
+      <div class="total-box">
+        Total Diario: <span class="total-val" id="total-daily">€0,00</span>
+      </div>
+      <div class="total-box right">
+        Total Mensual:<br>
+        <span class="total-val" id="total-monthly">€0,00</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- MODAL AÑADIR / EDITAR VIAJE -->
+<div class="modal-overlay" id="trip-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">Nuevo viaje</h2>
+      <button class="close-btn" id="close-trip-modal">&times;</button>
+    </div>
+
+    <label class="field-label" for="input-amount">Importe (€)</label>
+    <input type="text" inputmode="decimal" id="input-amount" class="amount-input" placeholder="0,00" autocomplete="off">
+    <div id="amount-error" class="error-msg"></div>
+
+    <span class="field-label">Tipo / Plataforma</span>
+    <div class="chip-grid" id="origin-chips">
+      <div class="chip active" data-origin="Normal">Normal</div>
+      <div class="chip" data-origin="Uber">Uber</div>
+      <div class="chip" data-origin="Bolt">Bolt</div>
+      <div class="chip" data-origin="Cabify">Cabify</div>
+      <div class="chip" data-origin="Picmi">Picmi</div>
+      <div class="chip" data-origin="Joinup">Joinup</div>
+    </div>
+
+    <span class="field-label">Forma de cobro</span>
+    <div class="chip-grid" id="payment-chips">
+      <div class="chip active" data-payment="Efectivo">Efectivo</div>
+      <div class="chip" data-payment="TPV">Tarjeta (TPV)</div>
+      <div class="chip hidden" data-payment="App" id="chip-via-app">Vía App</div>
+    </div>
+
+    <label class="field-label" for="input-datetime">Fecha y hora</label>
+    <input type="datetime-local" id="input-datetime" class="datetime-input">
+
+    <div class="modal-actions">
+      <button class="btn-danger" id="btn-delete-trip" style="display:none;">Eliminar</button>
+      <button class="btn-primary" id="btn-save-trip">Guardar viaje</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL RESUMEN MENSUAL Y EXPORTACIÓN -->
+<div class="modal-overlay" id="summary-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="summary-title">Resumen mensual</h2>
+      <button class="close-btn" id="close-summary-modal">&times;</button>
+    </div>
+
+    <div class="summary-card">
+      <h3>Totales por forma de cobro</h3>
+      <div class="sum-row">
+        <span>Cobrado en Efectivo</span>
+        <strong class="c-cash" id="s-cash">€0,00</strong>
+      </div>
+      <div class="sum-row">
+        <span>Cobrado con Tarjeta (TPV)</span>
+        <strong class="c-tpv" id="s-tpv">€0,00</strong>
+      </div>
+      <div class="sum-row">
+        <span>Cobrado Vía App</span>
+        <strong class="c-app" id="s-app">€0,00</strong>
+      </div>
+      <div class="sum-row total">
+        <span>Total del mes (<span id="s-count">0</span> viajes)</span>
+        <span id="s-total">€0,00</span>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <h3>Desglose por plataforma (Apps)</h3>
+      <table class="app-table">
+        <thead>
+          <tr>
+            <th>Plataforma</th>
+            <th>Vía App</th>
+            <th>TPV</th>
+            <th>Efec.</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="s-apps-body"></tbody>
+      </table>
+    </div>
+
+    <div class="export-grid">
+      <button class="btn-export excel" id="btn-export-excel">📊 Exportar Excel</button>
+      <button class="btn-export pdf" id="btn-export-pdf">📄 Exportar PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENEDOR OCULTO SOLO PARA PDF / IMPRESIÓN -->
+<div id="print-report"></div>
+
+<script>
+  const STORAGE_KEY = 'taxi_viajes_v1';
+  const APPS = ['Uber', 'Bolt', 'Cabify', 'Picmi', 'Joinup'];
+
+  let trips = loadTrips();
+  let viewDate = new Date();
+  let editingId = null;
+  let selectedOrigin = 'Normal';
+  let selectedPayment = 'Efectivo';
+  let confirmDeleteArmed = false;
+  let confirmDeleteTimer = null;
+
+  // --- PERSISTENCIA ---
+  function loadTrips() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveTrips() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(trips));
+  }
+
+  // --- FORMATEADORES ---
+  function formatEur(num) {
+    return '€' + Number(num || 0).toFixed(2).replace('.', ',');
+  }
+
+  function formatMonthLabel(date) {
+    const month = date.toLocaleDateString('es-ES', { month: 'long' });
+    return `${month} ${date.getFullYear()}`;
+  }
+
+  function formatRowDate(isoString) {
+    const d = new Date(isoString);
+    let weekday = d.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+    const day = d.getDate();
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mm = String(d.getMinutes()).padStart(2, '0');
+    return `${weekday} ${day}, ${hh}:${mm}`;
+  }
+
+  function toDatetimeLocalValue(date) {
+    const pad = n => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
+  function getMonthTrips() {
+    const y = viewDate.getFullYear();
+    const m = viewDate.getMonth();
+    return trips
+      .filter(t => {
+        const d = new Date(t.date);
+        return d.getFullYear() === y && d.getMonth() === m;
+      })
+      .sort((a, b) => new Date(a.date) - new Date(b.date));
+  }
+
+  function calculateStats(monthTrips) {
+    const stats = {
+      totalMonth: 0,
+      totalToday: 0,
+      cash: 0,
+      tpv: 0,
+      viaApp: 0,
+      byOrigin: {
+        Normal: { App: 0, TPV: 0, Efectivo: 0, total: 0 }
+      }
+    };
+
+    APPS.forEach(app => {
+      stats.byOrigin[app] = { App: 0, TPV: 0, Efectivo: 0, total: 0 };
+    });
+
+    const today = new Date();
+    const tY = today.getFullYear(), tM = today.getMonth(), tD = today.getDate();
+
+    trips.forEach(t => {
+      const d = new Date(t.date);
+      if (d.getFullYear() === tY && d.getMonth() === tM && d.getDate() === tD) {
+        stats.totalToday += t.amount;
+      }
+    });
+
+    monthTrips.forEach(t => {
+      stats.totalMonth += t.amount;
+      if (t.payment === 'Efectivo') stats.cash += t.amount;
+      else if (t.payment === 'TPV') stats.tpv += t.amount;
+      else if (t.payment === 'App') stats.viaApp += t.amount;
+
+      if (!stats.byOrigin[t.origin]) {
+        stats.byOrigin[t.origin] = { App: 0, TPV: 0, Efectivo: 0, total: 0 };
+      }
+      stats.byOrigin[t.origin][t.payment] += t.amount;
+      stats.byOrigin[t.origin].total += t.amount;
+    });
+
+    return stats;
+  }
+
+  // --- RENDER PRINCIPAL ---
+  function render() {
+    document.getElementById('month-label').textContent = formatMonthLabel(viewDate);
+
+    const monthTrips = getMonthTrips();
+    const stats = calculateStats(monthTrips);
+
+    // Barra superior: Efectivo, TPV, Vía App + Normal y cada plataforma
+    document.getElementById('q-cash').textContent = formatEur(stats.cash);
+    document.getElementById('q-tpv').textContent = formatEur(stats.tpv);
+    document.getElementById('q-app').textContent = formatEur(stats.viaApp);
+    document.getElementById('q-normal').textContent = formatEur(stats.byOrigin.Normal.total);
+    document.getElementById('q-uber').textContent = formatEur(stats.byOrigin.Uber.total);
+    document.getElementById('q-bolt').textContent = formatEur(stats.byOrigin.Bolt.total);
+    document.getElementById('q-cabify').textContent = formatEur(stats.byOrigin.Cabify.total);
+    document.getElementById('q-picmi').textContent = formatEur(stats.byOrigin.Picmi.total);
+    document.getElementById('q-joinup').textContent = formatEur(stats.byOrigin.Joinup.total);
+
+    // Pie
+    document.getElementById('total-daily').textContent = formatEur(stats.totalToday);
+    document.getElementById('total-monthly').textContent = formatEur(stats.totalMonth);
+
+    // Listado
+    const listEl = document.getElementById('trip-list');
+    if (monthTrips.length === 0) {
+      listEl.innerHTML = '<div class="empty-state">No hay viajes registrados en este mes.<br>Pulsa <b>AÑADIR VIAJE</b> para empezar.</div>';
+      return;
+    }
+
+    listEl.innerHTML = monthTrips.map(t => {
+      const payLabel = t.payment === 'App' ? 'Vía App' : (t.payment === 'TPV' ? 'TPV' : 'Efectivo');
+      return `
+        <div class="trip-row" data-id="${t.id}">
+          <div class="trip-date">${formatRowDate(t.date)}</div>
+          <div class="trip-info">
+            <span class="trip-origin">${t.origin}</span>
+            <span class="trip-pay pay-${t.payment}">${payLabel}</span>
+          </div>
+          <div class="trip-amount">${formatEur(t.amount)}</div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('.trip-row').forEach(row => {
+      row.addEventListener('click', () => openTripModal(row.dataset.id));
+    });
+  }
+
+  // --- MODAL AÑADIR / EDITAR ---
+  function resetDeleteButton() {
+    confirmDeleteArmed = false;
+    clearTimeout(confirmDeleteTimer);
+    const delBtn = document.getElementById('btn-delete-trip');
+    delBtn.textContent = 'Eliminar';
+    delBtn.classList.remove('confirming');
+  }
+
+  function updatePaymentOptions() {
+    const viaAppChip = document.getElementById('chip-via-app');
+    const payGrid = document.getElementById('payment-chips');
+
+    if (selectedOrigin === 'Normal') {
+      viaAppChip.classList.add('hidden');
+      payGrid.classList.add('cols-2');
+      if (selectedPayment === 'App') {
+        selectedPayment = 'Efectivo';
+      }
+    } else {
+      viaAppChip.classList.remove('hidden');
+      payGrid.classList.remove('cols-2');
+    }
+
+    document.querySelectorAll('#origin-chips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.origin === selectedOrigin);
+    });
+    document.querySelectorAll('#payment-chips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.payment === selectedPayment);
+    });
+  }
+
+  function openTripModal(id = null) {
+    editingId = id;
+    resetDeleteButton();
+    document.getElementById('amount-error').textContent = '';
+
+    const modal = document.getElementById('trip-modal');
+    const amountInput = document.getElementById('input-amount');
+    const dtInput = document.getElementById('input-datetime');
+    const delBtn = document.getElementById('btn-delete-trip');
+
+    if (id) {
+      const trip = trips.find(t => String(t.id) === String(id));
+      if (!trip) return;
+      document.getElementById('modal-title').textContent = 'Editar viaje';
+      amountInput.value = trip.amount.toFixed(2).replace('.', ',');
+      selectedOrigin = trip.origin;
+      selectedPayment = trip.payment;
+      dtInput.value = toDatetimeLocalValue(new Date(trip.date));
+      delBtn.style.display = 'block';
+    } else {
+      document.getElementById('modal-title').textContent = 'Nuevo viaje';
+      amountInput.value = '';
+      selectedOrigin = 'Normal';
+      selectedPayment = 'Efectivo';
+      dtInput.value = toDatetimeLocalValue(new Date());
+      delBtn.style.display = 'none';
+    }
+
+    updatePaymentOptions();
+    modal.classList.add('open');
+    if (!id) {
+      setTimeout(() => amountInput.focus(), 120);
+    }
+  }
+
+  function closeTripModal() {
+    resetDeleteButton();
+    document.getElementById('trip-modal').classList.remove('open');
+  }
+
+  // --- MODAL RESUMEN ---
+  function openSummaryModal() {
+    const monthTrips = getMonthTrips();
+    const stats = calculateStats(monthTrips);
+
+    document.getElementById('summary-title').textContent = `Resumen: ${formatMonthLabel(viewDate)}`;
+    document.getElementById('s-cash').textContent = formatEur(stats.cash);
+    document.getElementById('s-tpv').textContent = formatEur(stats.tpv);
+    document.getElementById('s-app').textContent = formatEur(stats.viaApp);
+    document.getElementById('s-count').textContent = monthTrips.length;
+    document.getElementById('s-total').textContent = formatEur(stats.totalMonth);
+
+    const tbody = document.getElementById('s-apps-body');
+    const rows = ['Normal', ...APPS].map(name => {
+      const d = stats.byOrigin[name];
+      return `
+        <tr>
+          <td><strong>${name}</strong></td>
+          <td class="c-app">${name === 'Normal' ? '-' : formatEur(d.App)}</td>
+          <td class="c-tpv">${formatEur(d.TPV)}</td>
+          <td class="c-cash">${formatEur(d.Efectivo)}</td>
+          <td><strong>${formatEur(d.total)}</strong></td>
+        </tr>
+      `;
+    });
+    tbody.innerHTML = rows.join('');
+
+    document.getElementById('summary-modal').classList.add('open');
+  }
+
+  function closeSummaryModal() {
+    document.getElementById('summary-modal').classList.remove('open');
+  }
+
+  // --- EXPORTAR EXCEL (.CSV compatible con Excel en español) ---
+  function exportExcel() {
+    const monthTrips = getMonthTrips();
+    const stats = calculateStats(monthTrips);
+    const label = formatMonthLabel(viewDate);
+    const fmt = n => Number(n || 0).toFixed(2).replace('.', ',');
+
+    let csv = '\uFEFF';
+    csv += `CONTROL TAXI - ${label.toUpperCase()}\n\n`;
+    csv += 'Fecha;Hora;Origen;Forma de Cobro;Importe (€)\n';
+
+    monthTrips.forEach(t => {
+      const d = new Date(t.date);
+      const fecha = d.toLocaleDateString('es-ES');
+      const hora = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      const cobro = t.payment === 'App' ? 'Vía App' : t.payment;
+      csv += `${fecha};${hora};${t.origin};${cobro};${fmt(t.amount)}\n`;
+    });
+
+    csv += '\nRESUMEN POR FORMA DE COBRO\n';
+    csv += `Efectivo;${fmt(stats.cash)}\n`;
+    csv += `Tarjeta (TPV);${fmt(stats.tpv)}\n`;
+    csv += `Vía App;${fmt(stats.viaApp)}\n`;
+    csv += `TOTAL MES;${fmt(stats.totalMonth)}\n`;
+
+    csv += '\nDESGLOSE POR PLATAFORMA\n';
+    csv += 'Plataforma;Vía App;TPV;Efectivo;Total\n';
+    ['Normal', ...APPS].forEach(name => {
+      const o = stats.byOrigin[name];
+      csv += `${name};${fmt(o.App)};${fmt(o.TPV)};${fmt(o.Efectivo)};${fmt(o.total)}\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `viajes_taxi_${viewDate.getFullYear()}_${String(viewDate.getMonth() + 1).padStart(2, '0')}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // --- EXPORTAR PDF ---
+  function exportPDF() {
+    const monthTrips = getMonthTrips();
+    const stats = calculateStats(monthTrips);
+    const label = formatMonthLabel(viewDate);
+
+    const appRows = ['Normal', ...APPS].map(name => {
+      const o = stats.byOrigin[name];
+      return `
+        <tr>
+          <td>${name}</td>
+          <td class="num">${name === 'Normal' ? '-' : formatEur(o.App)}</td>
+          <td class="num">${formatEur(o.TPV)}</td>
+          <td class="num">${formatEur(o.Efectivo)}</td>
+          <td class="num"><strong>${formatEur(o.total)}</strong></td>
+        </tr>
+      `;
+    }).join('');
+
+    const tripRows = monthTrips.map(t => {
+      const d = new Date(t.date);
+      const cobro = t.payment === 'App' ? 'Vía App' : t.payment;
+      return `
+        <tr>
+          <td>${d.toLocaleDateString('es-ES')}</td>
+          <td>${d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}</td>
+          <td>${t.origin}</td>
+          <td>${cobro}</td>
+          <td class="num">${formatEur(t.amount)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    document.getElementById('print-report').innerHTML = `
+      <h1>Registro de Viajes - ${label}</h1>
+      <div class="p-sub">Generado el ${new Date().toLocaleString('es-ES')} · Total viajes: ${monthTrips.length}</div>
+
+      <h2>Resumen por forma de cobro</h2>
+      <table>
+        <tr><th>Concepto</th><th class="num">Importe</th></tr>
+        <tr><td>Cobrado en Efectivo</td><td class="num">${formatEur(stats.cash)}</td></tr>
+        <tr><td>Cobrado con Tarjeta (TPV)</td><td class="num">${formatEur(stats.tpv)}</td></tr>
+        <tr><td>Cobrado Vía App</td><td class="num">${formatEur(stats.viaApp)}</td></tr>
+        <tr><td><strong>TOTAL MENSUAL</strong></td><td class="num"><strong>${formatEur(stats.totalMonth)}</strong></td></tr>
+      </table>
+
+      <h2>Desglose por plataforma</h2>
+      <table>
+        <tr><th>Plataforma</th><th class="num">Vía App</th><th class="num">TPV</th><th class="num">Efectivo</th><th class="num">Total</th></tr>
+        ${appRows}
+      </table>
+
+      <h2>Listado detallado de viajes</h2>
+      <table>
+        <tr><th>Fecha</th><th>Hora</th><th>Origen</th><th>Cobro</th><th class="num">Importe</th></tr>
+        ${tripRows || '<tr><td colspan="5">Sin viajes registrados</td></tr>'}
+      </table>
+    `;
+
+    closeSummaryModal();
+    setTimeout(() => window.print(), 150);
+  }
+
+  // --- EVENTOS ---
+  document.getElementById('prev-month').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() - 1);
+    render();
+  });
+
+  document.getElementById('next-month').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() + 1);
+    render();
+  });
+
+  document.getElementById('btn-add-trip').addEventListener('click', () => openTripModal());
+  document.getElementById('close-trip-modal').addEventListener('click', closeTripModal);
+
+  document.getElementById('btn-summary').addEventListener('click', openSummaryModal);
+  document.getElementById('close-summary-modal').addEventListener('click', closeSummaryModal);
+
+  document.getElementById('btn-export-excel').addEventListener('click', exportExcel);
+  document.getElementById('btn-export-pdf').addEventListener('click', exportPDF);
+
+  document.getElementById('input-amount').addEventListener('input', () => {
+    document.getElementById('amount-error').textContent = '';
+  });
+
+  // Selección de origen
+  document.querySelectorAll('#origin-chips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      selectedOrigin = chip.dataset.origin;
+      if (selectedOrigin !== 'Normal' && !editingId) {
+        selectedPayment = 'App';
+      }
+      updatePaymentOptions();
+    });
+  });
+
+  // Selección de pago
+  document.querySelectorAll('#payment-chips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      selectedPayment = chip.dataset.payment;
+      updatePaymentOptions();
+    });
+  });
+
+  // Guardar viaje
+  document.getElementById('btn-save-trip').addEventListener('click', () => {
+    const rawVal = document.getElementById('input-amount').value.trim().replace(',', '.');
+    const amount = parseFloat(rawVal);
+
+    if (isNaN(amount) || amount <= 0) {
+      document.getElementById('amount-error').textContent = 'Introduce un importe válido mayor que 0.';
+      document.getElementById('input-amount').focus();
+      return;
+    }
+
+    const dtVal = document.getElementById('input-datetime').value;
+    const tripDate = dtVal ? new Date(dtVal).toISOString() : new Date().toISOString();
+
+    if (editingId) {
+      const idx = trips.findIndex(t => String(t.id) === String(editingId));
+      if (idx !== -1) {
+        trips[idx] = { id: editingId, date: tripDate, origin: selectedOrigin, payment: selectedPayment, amount };
+      }
+    } else {
+      trips.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: tripDate,
+        origin: selectedOrigin,
+        payment: selectedPayment,
+        amount
+      });
+    }
+
+    saveTrips();
+    const d = new Date(tripDate);
+    viewDate = new Date(d.getFullYear(), d.getMonth(), 1);
+    render();
+    closeTripModal();
+
+    const listEl = document.getElementById('trip-list');
+    listEl.scrollTop = listEl.scrollHeight;
+  });
+
+  // Eliminar viaje (confirmación en 2 toques)
+  document.getElementById('btn-delete-trip').addEventListener('click', () => {
+    if (!editingId) return;
+
+    if (!confirmDeleteArmed) {
+      confirmDeleteArmed = true;
+      const delBtn = document.getElementById('btn-delete-trip');
+      delBtn.textContent = '¿Confirmar?';
+      delBtn.classList.add('confirming');
+      confirmDeleteTimer = setTimeout(resetDeleteButton, 3500);
+      return;
+    }
+
+    trips = trips.filter(t => String(t.id) !== String(editingId));
+    saveTrips();
+    resetDeleteButton();
+    render();
+    closeTripModal();
+  });
+
+  // Cerrar modales al pulsar fuera
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        resetDeleteButton();
+        overlay.classList.remove('open');
+      }
+    });
+  });
+
+  // Inicio
+  render();
+  setTimeout(() => {
+    const listEl = document.getElementById('trip-list');
+    listEl.scrollTop = listEl.scrollHeight;
+  }, 50);
+</script>
+</body>
+</html>
