@@ -553,12 +553,15 @@
       }
     }
   </style>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="./manifest.json">
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js');
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
   }
 </script>
+
 </head>
 <body>
 
