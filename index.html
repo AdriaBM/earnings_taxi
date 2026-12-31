@@ -209,6 +209,83 @@
       flex-shrink: 0;
     }
 
+    /* FRANJA FIJA OBJETIVO DIARIO / MENSUAL */
+    .goal-strip {
+      position: relative;
+      padding: 8px 12px 10px;
+      background: rgba(66, 184, 116, 0.07);
+      border-bottom: 1px solid rgba(66, 184, 116, 0.22);
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .goal-strip:active {
+      background: rgba(66, 184, 116, 0.14);
+    }
+    .goal-strip.unset {
+      background: #151515;
+      border-bottom-color: var(--border);
+    }
+
+    .goal-strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .goal-main-text {
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .goal-main-text strong.missing {
+      color: var(--warn);
+      font-size: 13.5px;
+    }
+    .goal-main-text strong.done {
+      color: var(--accent);
+      font-size: 13.5px;
+    }
+
+    .goal-right-tag {
+      color: var(--accent);
+      font-size: 11.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .goal-strip.unset .goal-right-tag {
+      color: var(--text-dim);
+    }
+
+    .goal-strip-sub {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .goal-mini-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .goal-mini-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
     /* LISTADO DE VIAJES */
     #trip-list {
       flex: 1;
@@ -370,7 +447,7 @@
       max-width: 600px;
       border-radius: 16px 16px 0 0;
       padding: 18px 16px 24px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
       border-top: 1px solid #303030;
     }
@@ -379,7 +456,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-header h2 {
@@ -549,6 +626,133 @@
       display: none;
     }
 
+    /* MODAL OBJETIVO MENSUAL */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .preset-btn {
+      background: #141414;
+      border: 1px solid #2e2e2e;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 8px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 11.5px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-btn strong {
+      display: block;
+      color: var(--accent);
+      font-size: 13px;
+    }
+    .preset-btn span {
+      color: var(--text-dim);
+      font-size: 10.5px;
+    }
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: rgba(66, 184, 116, 0.12);
+    }
+
+    .cal-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .cal-action-btn {
+      background: var(--surface-2);
+      border: 1px solid #353535;
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .cal-action-btn.primary-outline {
+      border-color: rgba(66, 184, 116, 0.5);
+      color: var(--accent);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 4px;
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-day {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid #2b2b2b;
+      background: #141414;
+      color: var(--text);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cal-day.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+    .cal-day.is-today {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+    .cal-day.is-off {
+      background: rgba(224, 82, 82, 0.22);
+      border-color: rgba(224, 82, 82, 0.65);
+      color: #ff9c9c;
+      font-weight: 700;
+      text-decoration: line-through;
+    }
+    .cal-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 8px;
+    }
+
+    .goal-calc-box {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .goal-calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid #202020;
+    }
+    .goal-calc-row:last-child {
+      border-bottom: none;
+    }
+
     .datetime-input {
       width: 100%;
       background: #121212;
@@ -563,7 +767,7 @@
     .modal-actions {
       display: flex;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .btn-primary {
@@ -953,6 +1157,18 @@
     </div>
   </div>
 
+  <!-- FRANJA FIJA OBJETIVO DIARIO / MENSUAL -->
+  <div class="goal-strip unset" id="goal-strip" title="Toca para configurar tu objetivo mensual y días de fiesta">
+    <div class="goal-strip-top">
+      <div class="goal-main-text" id="goal-main-text">Objetivo mensual sin configurar</div>
+      <div class="goal-right-tag" id="goal-right-tag">Configurar &rsaquo;</div>
+    </div>
+    <div class="goal-strip-sub" id="goal-strip-sub"></div>
+    <div class="goal-mini-bar">
+      <div class="goal-mini-fill" id="goal-mini-fill"></div>
+    </div>
+  </div>
+
   <!-- LISTADO DE VIAJES -->
   <main id="trip-list"></main>
 
@@ -971,6 +1187,75 @@
       </div>
     </div>
   </footer>
+</div>
+
+<!-- MODAL OBJETIVO MENSUAL Y DÍAS DE FIESTA -->
+<div class="modal-overlay" id="goal-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="goal-modal-title">Objetivo mensual</h2>
+      <button class="close-btn" id="close-goal-modal">&times;</button>
+    </div>
+
+    <label class="field-label" for="input-goal-amount" style="margin-top:0;">Objetivo neto del mes (€)</label>
+    <input type="text" inputmode="decimal" id="input-goal-amount" class="amount-input" placeholder="3942" autocomplete="off">
+    <div id="goal-error" class="error-msg"></div>
+
+    <span class="field-label" style="margin-top:4px;">Atajos de tu hoja de ruta</span>
+    <div class="preset-grid" id="goal-presets">
+      <button type="button" class="preset-btn" data-val="3218">
+        <strong>€3.218</strong>
+        <span>Hoy · Mínimo 0€ ahorro</span>
+      </button>
+      <button type="button" class="preset-btn" data-val="3552">
+        <strong>€3.552</strong>
+        <span>Etapa Bebé · 0€ ahorro</span>
+      </button>
+      <button type="button" class="preset-btn" data-val="3942">
+        <strong>€3.942</strong>
+        <span>Pico · Mínimo 0€ ahorro</span>
+      </button>
+      <button type="button" class="preset-btn" data-val="4499">
+        <strong>€4.499</strong>
+        <span>Pico · Ahorrar +500€</span>
+      </button>
+      <button type="button" class="preset-btn" data-val="5056">
+        <strong>€5.056</strong>
+        <span>Pico · Ahorrar +1.000€</span>
+      </button>
+      <button type="button" class="preset-btn" data-val="3615">
+        <strong>€3.615</strong>
+        <span>Sin coche · 0€ ahorro</span>
+      </button>
+    </div>
+
+    <span class="field-label">Reparto diario</span>
+    <div class="chip-grid cols-2" id="goal-mode-chips">
+      <div class="chip active" data-mode="dynamic">Autoajustable</div>
+      <div class="chip" data-mode="fixed">Fijo diario</div>
+    </div>
+
+    <span class="field-label">Días de fiesta este mes (toca para marcar)</span>
+    <div class="cal-toolbar">
+      <button type="button" class="cal-action-btn primary-outline" id="btn-cal-bcn">Mar + findes pares</button>
+      <button type="button" class="cal-action-btn" id="btn-cal-clear">Limpiar días</button>
+    </div>
+    <div class="cal-weekdays">
+      <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+    </div>
+    <div class="cal-grid" id="goal-calendar"></div>
+    <div class="cal-legend">
+      <span id="cal-off-summary">0 días de fiesta</span>
+      <span id="cal-work-summary">0 jornadas laborables</span>
+    </div>
+
+    <div class="goal-calc-box" id="goal-calc-preview"></div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-danger" id="btn-clear-goal" style="display:none;">Quitar</button>
+      <button type="button" class="btn-primary" id="btn-save-goal">Guardar objetivo</button>
+    </div>
+  </div>
 </div>
 
 <!-- MODAL AÑADIR / EDITAR VIAJE -->
@@ -1161,6 +1446,7 @@
 
 <script>
   const STORAGE_KEY = 'taxi_viajes_v1';
+  const GOAL_STORAGE_KEY = 'taxi_objetivos_v1';
   const APPS = ['Uber', 'Bolt', 'Cabify', 'Picmi', 'Joinup'];
 
   // Regla Joinup: 15% comisión + 21% IVA (= 18,15%) hasta 2085,26 € brutos mensuales
@@ -1168,6 +1454,7 @@
   const JOINUP_COMM_RATE = 0.15 * 1.21;
 
   let trips = loadTrips();
+  let goalsData = loadGoalsData();
   let viewDate = new Date();
   let editingId = null;
   let selectedOrigin = 'Normal';
@@ -1177,6 +1464,10 @@
   let joinupWeekOffset = 0;
   let confirmDeleteArmed = false;
   let confirmDeleteTimer = null;
+
+  // Estado temporal del modal de objetivos
+  let draftGoalMode = 'dynamic';
+  let draftOffDays = new Set();
 
   // --- PERSISTENCIA ---
   function loadTrips() {
@@ -1190,6 +1481,131 @@
 
   function saveTrips() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(trips));
+  }
+
+  function loadGoalsData() {
+    try {
+      const raw = localStorage.getItem(GOAL_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          defaultGoal: parsed.defaultGoal || 0,
+          defaultMode: parsed.defaultMode || 'dynamic',
+          months: parsed.months || {}
+        };
+      }
+    } catch (e) {}
+    return { defaultGoal: 0, defaultMode: 'dynamic', months: {} };
+  }
+
+  function saveGoalsData() {
+    localStorage.setItem(GOAL_STORAGE_KEY, JSON.stringify(goalsData));
+  }
+
+  // --- HELPERS OBJETIVO MENSUAL ---
+  function getMonthKey(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function getDefaultBcnOffDays(year, month) {
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const off = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dow = new Date(year, month, d).getDay(); // 0=Dom, 2=Mar, 6=Sáb
+      if (dow === 2 || ((dow === 0 || dow === 6) && d % 2 === 0)) {
+        off.push(d);
+      }
+    }
+    return off;
+  }
+
+  function getMonthGoalConfig(date) {
+    const key = getMonthKey(date);
+    return goalsData.months[key] || null;
+  }
+
+  function computeGoalMetrics(date, goalCfg, monthTrips, stats) {
+    const y = date.getFullYear();
+    const m = date.getMonth();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const offSet = new Set(goalCfg.offDays || []);
+    const totalWorkDays = Math.max(0, daysInMonth - offSet.size);
+    const goal = Number(goalCfg.goal) || 0;
+    const mode = goalCfg.mode || 'dynamic';
+
+    const baseDaily = totalWorkDays > 0 ? goal / totalWorkDays : goal;
+    const earnedMonth = stats.totalMonth;
+    const remainingMonth = Math.max(0, goal - earnedMonth);
+    const monthPct = goal > 0 ? Math.min(100, (earnedMonth / goal) * 100) : 0;
+
+    const today = new Date();
+    const isCurrentMonth = today.getFullYear() === y && today.getMonth() === m;
+    const todayDay = today.getDate();
+
+    let isTodayOff = false;
+    let remainingWorkDaysFromToday = 0;
+    let remainingWorkDaysAfterToday = 0;
+    let earnedToday = 0;
+    let todayTarget = baseDaily;
+    let missingToday = 0;
+    let nextDayTarget = baseDaily;
+
+    if (isCurrentMonth) {
+      isTodayOff = offSet.has(todayDay);
+      for (let d = todayDay; d <= daysInMonth; d++) {
+        if (!offSet.has(d)) {
+          remainingWorkDaysFromToday++;
+          if (d > todayDay) remainingWorkDaysAfterToday++;
+        }
+      }
+
+      monthTrips.forEach(t => {
+        const td = new Date(t.date);
+        if (td.getDate() === todayDay) earnedToday += t.netAmount;
+      });
+
+      const earnedOtherDays = earnedMonth - earnedToday;
+      const remainingBeforeToday = Math.max(0, goal - earnedOtherDays);
+
+      if (!isTodayOff) {
+        if (mode === 'dynamic') {
+          todayTarget = remainingWorkDaysFromToday > 0
+            ? remainingBeforeToday / remainingWorkDaysFromToday
+            : remainingBeforeToday;
+        } else {
+          todayTarget = baseDaily;
+        }
+        missingToday = todayTarget - earnedToday;
+      }
+
+      if (mode === 'dynamic') {
+        nextDayTarget = remainingWorkDaysAfterToday > 0
+          ? remainingMonth / remainingWorkDaysAfterToday
+          : remainingMonth;
+      } else {
+        nextDayTarget = baseDaily;
+      }
+    }
+
+    return {
+      goal,
+      mode,
+      daysInMonth,
+      offCount: offSet.size,
+      totalWorkDays,
+      baseDaily,
+      earnedMonth,
+      remainingMonth,
+      monthPct,
+      isCurrentMonth,
+      isTodayOff,
+      remainingWorkDaysFromToday,
+      remainingWorkDaysAfterToday,
+      earnedToday,
+      todayTarget,
+      missingToday,
+      nextDayTarget
+    };
   }
 
   // --- HELPERS JOINUP ---
@@ -1309,6 +1725,10 @@
     return '€' + Number(num || 0).toFixed(2).replace('.', ',');
   }
 
+  function formatEurRound(num) {
+    return '€' + Math.round(Number(num || 0)).toLocaleString('es-ES');
+  }
+
   function formatMonthLabel(date) {
     const month = date.toLocaleDateString('es-ES', { month: 'long' });
     return `${month} ${date.getFullYear()}`;
@@ -1353,7 +1773,6 @@
       stats.byOrigin[app] = { App: 0, TPV: 0, Efectivo: 0, total: 0 };
     });
 
-    // Total diario en neto real del día actual
     const today = new Date();
     const tY = today.getFullYear(), tM = today.getMonth(), tD = today.getDate();
     const currentMonthWithNet = getTripsWithNetForMonth(tY, tM);
@@ -1386,6 +1805,68 @@
     return stats;
   }
 
+  // --- RENDER FRANJA OBJETIVO ---
+  function renderGoalStrip(monthTrips, stats) {
+    const strip = document.getElementById('goal-strip');
+    const mainText = document.getElementById('goal-main-text');
+    const rightTag = document.getElementById('goal-right-tag');
+    const subEl = document.getElementById('goal-strip-sub');
+    const fillEl = document.getElementById('goal-mini-fill');
+
+    const cfg = getMonthGoalConfig(viewDate);
+    if (!cfg || !cfg.goal || cfg.goal <= 0) {
+      strip.classList.add('unset');
+      mainText.innerHTML = `Configurar objetivo de ${formatMonthLabel(viewDate)}`;
+      rightTag.innerHTML = 'Ajustar &rsaquo;';
+      subEl.innerHTML = '<span>Define meta neta y días de fiesta para ver lo que falta hoy</span>';
+      fillEl.style.width = '0%';
+      return;
+    }
+
+    strip.classList.remove('unset');
+    const m = computeGoalMetrics(viewDate, cfg, monthTrips, stats);
+
+    if (m.earnedMonth >= m.goal) {
+      const extra = m.earnedMonth - m.goal;
+      mainText.innerHTML = `¡Objetivo del mes cumplido! <strong class="done">+${formatEur(extra)}</strong>`;
+      rightTag.innerHTML = `Meta ${formatEurRound(m.goal)} &rsaquo;`;
+      subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>${m.totalWorkDays} jornadas</span>`;
+      fillEl.style.width = '100%';
+      return;
+    }
+
+    if (m.isCurrentMonth) {
+      if (m.isTodayOff) {
+        if (m.earnedToday > 0) {
+          mainText.innerHTML = `Extra en día de fiesta: <strong class="done">+${formatEur(m.earnedToday)}</strong>`;
+        } else {
+          mainText.innerHTML = `Hoy es día de fiesta`;
+        }
+        rightTag.innerHTML = m.remainingWorkDaysAfterToday > 0
+          ? `Próx. día ${formatEur(m.nextDayTarget)} &rsaquo;`
+          : `Faltan ${formatEur(m.remainingMonth)} &rsaquo;`;
+        subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>Quedan ${m.remainingWorkDaysAfterToday} jornadas</span>`;
+        fillEl.style.width = `${m.monthPct.toFixed(1)}%`;
+      } else {
+        if (m.missingToday > 0.005) {
+          mainText.innerHTML = `Faltan hoy: <strong class="missing">${formatEur(m.missingToday)}</strong>`;
+        } else {
+          const extraToday = Math.abs(m.missingToday);
+          mainText.innerHTML = `¡Hoy cumplido! <strong class="done">+${formatEur(extraToday)}</strong>`;
+        }
+        rightTag.innerHTML = `Obj. hoy ${formatEur(m.todayTarget)} &rsaquo;`;
+        subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>Quedan ${m.remainingWorkDaysFromToday} jornadas</span>`;
+        const dayPct = m.todayTarget > 0 ? Math.min(100, (m.earnedToday / m.todayTarget) * 100) : 100;
+        fillEl.style.width = `${dayPct.toFixed(1)}%`;
+      }
+    } else {
+      mainText.innerHTML = `Objetivo mes: <strong class="missing">faltan ${formatEur(m.remainingMonth)}</strong>`;
+      rightTag.innerHTML = `${formatEur(m.baseDaily)}/día &rsaquo;`;
+      subEl.innerHTML = `<span>Llevas ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>${m.totalWorkDays} jornadas · ${m.offCount} fiestas</span>`;
+      fillEl.style.width = `${m.monthPct.toFixed(1)}%`;
+    }
+  }
+
   // --- RENDER PRINCIPAL ---
   function render() {
     document.getElementById('month-label').textContent = formatMonthLabel(viewDate);
@@ -1411,6 +1892,9 @@
     const curWeek = getJoinupWeekBounds(0);
     const curWeekTrips = getJoinupTripsInRange(curWeek.start, curWeek.end);
     document.getElementById('jb-week-count').textContent = curWeekTrips.length;
+
+    // Franja fija Objetivo diario/mensual
+    renderGoalStrip(monthTrips, stats);
 
     // Pie
     document.getElementById('total-daily').textContent = formatEur(stats.totalToday);
@@ -1459,9 +1943,140 @@
     });
   }
 
+  // --- MODAL OBJETIVO MENSUAL ---
+  function renderGoalCalendarAndPreview() {
+    const y = viewDate.getFullYear();
+    const m = viewDate.getMonth();
+    const daysInMonth = new Date(y, m + 1, 0).getDate();
+    const firstDow = new Date(y, m, 1).getDay();
+    const offset = (firstDow + 6) % 7; // Lunes=0 .. Domingo=6
+
+    const today = new Date();
+    const isCurMonth = today.getFullYear() === y && today.getMonth() === m;
+    const todayDay = today.getDate();
+
+    const calEl = document.getElementById('goal-calendar');
+    let html = '';
+    for (let i = 0; i < offset; i++) {
+      html += '<div class="cal-day empty"></div>';
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+      const cls = ['cal-day'];
+      if (draftOffDays.has(d)) cls.push('is-off');
+      if (isCurMonth && d === todayDay) cls.push('is-today');
+      html += `<button type="button" class="${cls.join(' ')}" data-day="${d}">${d}</button>`;
+    }
+    calEl.innerHTML = html;
+
+    calEl.querySelectorAll('.cal-day[data-day]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const day = Number(btn.dataset.day);
+        if (draftOffDays.has(day)) draftOffDays.delete(day);
+        else draftOffDays.add(day);
+        renderGoalCalendarAndPreview();
+      });
+    });
+
+    const offCount = draftOffDays.size;
+    const workDays = Math.max(0, daysInMonth - offCount);
+    document.getElementById('cal-off-summary').textContent = `${offCount} días de fiesta`;
+    document.getElementById('cal-work-summary').textContent = `${workDays} jornadas laborables`;
+
+    // Actualizar chips modo y presets activos
+    document.querySelectorAll('#goal-mode-chips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.mode === draftGoalMode);
+    });
+
+    const rawVal = document.getElementById('input-goal-amount').value.trim().replace(',', '.');
+    const parsedGoal = parseFloat(rawVal);
+
+    document.querySelectorAll('#goal-presets .preset-btn').forEach(btn => {
+      btn.classList.toggle('active', !isNaN(parsedGoal) && Math.abs(parsedGoal - Number(btn.dataset.val)) < 0.01);
+    });
+
+    const previewEl = document.getElementById('goal-calc-preview');
+    if (isNaN(parsedGoal) || parsedGoal <= 0) {
+      previewEl.innerHTML = `<div class="goal-calc-row"><span>Introduce un objetivo neto para ver el reparto diario.</span></div>`;
+      return;
+    }
+
+    const monthTrips = getMonthTrips();
+    const stats = calculateStats(monthTrips);
+    const metrics = computeGoalMetrics(
+      viewDate,
+      { goal: parsedGoal, mode: draftGoalMode, offDays: Array.from(draftOffDays) },
+      monthTrips,
+      stats
+    );
+
+    let extraRow = '';
+    if (metrics.isCurrentMonth) {
+      if (metrics.isTodayOff) {
+        extraRow = `
+          <div class="goal-calc-row">
+            <span>Próxima jornada (${metrics.remainingWorkDaysAfterToday} rest.)</span>
+            <strong class="c-cash">${formatEur(metrics.nextDayTarget)}/día</strong>
+          </div>
+        `;
+      } else {
+        extraRow = `
+          <div class="goal-calc-row">
+            <span>Objetivo hoy (${metrics.remainingWorkDaysFromToday} jorn. rest.)</span>
+            <strong class="c-cash">${formatEur(metrics.todayTarget)}</strong>
+          </div>
+          <div class="goal-calc-row">
+            <span>Te falta hoy (llevas ${formatEur(metrics.earnedToday)})</span>
+            <strong class="${metrics.missingToday > 0.005 ? 'c-warn' : 'c-cash'}">
+              ${metrics.missingToday > 0.005 ? formatEur(metrics.missingToday) : '¡Cumplido! +' + formatEur(Math.abs(metrics.missingToday))}
+            </strong>
+          </div>
+        `;
+      }
+    }
+
+    previewEl.innerHTML = `
+      <div class="goal-calc-row">
+        <span>Media base del mes (${metrics.totalWorkDays} jorn.)</span>
+        <strong>${formatEur(metrics.baseDaily)}/día</strong>
+      </div>
+      <div class="goal-calc-row">
+        <span>Recaudado este mes / Falta</span>
+        <span>${formatEur(metrics.earnedMonth)} · <strong class="c-warn">${formatEur(metrics.remainingMonth)}</strong></span>
+      </div>
+      ${extraRow}
+    `;
+  }
+
+  function openGoalModal() {
+    document.getElementById('goal-error').textContent = '';
+    document.getElementById('goal-modal-title').textContent = `Objetivo: ${formatMonthLabel(viewDate)}`;
+
+    const existing = getMonthGoalConfig(viewDate);
+    const amountInput = document.getElementById('input-goal-amount');
+    const clearBtn = document.getElementById('btn-clear-goal');
+
+    if (existing) {
+      amountInput.value = String(existing.goal).replace('.', ',');
+      draftGoalMode = existing.mode || 'dynamic';
+      draftOffDays = new Set(existing.offDays || []);
+      clearBtn.style.display = 'block';
+    } else {
+      amountInput.value = goalsData.defaultGoal ? String(goalsData.defaultGoal).replace('.', ',') : '';
+      draftGoalMode = goalsData.defaultMode || 'dynamic';
+      draftOffDays = new Set(getDefaultBcnOffDays(viewDate.getFullYear(), viewDate.getMonth()));
+      clearBtn.style.display = 'none';
+    }
+
+    renderGoalCalendarAndPreview();
+    document.getElementById('goal-modal').classList.add('open');
+  }
+
+  function closeGoalModal() {
+    document.getElementById('goal-modal').classList.remove('open');
+  }
+
   // --- MODAL CONTROL JOINUP ---
   function renderJoinupModal() {
-    // 1. Semana Joinup (Sáb 00:00 - Vie 23:59)
     const { start, end } = getJoinupWeekBounds(joinupWeekOffset);
     const weekTrips = getJoinupTripsInRange(start, end);
 
@@ -1519,7 +2134,6 @@
       });
     }
 
-    // 2. Acumulado mensual Joinup (mes seleccionado en la app)
     const monthTrips = getMonthTrips();
     const stats = calculateStats(monthTrips);
 
@@ -1712,7 +2326,6 @@
     document.getElementById('s-count').textContent = monthTrips.length;
     document.getElementById('s-total').textContent = formatEur(stats.totalMonth);
 
-    // Control Joinup
     document.getElementById('s-joinup-gross').textContent = formatEur(stats.joinupGross);
     document.getElementById('s-joinup-fee').textContent = '-' + formatEur(stats.joinupFee);
     document.getElementById('s-joinup-net').textContent = formatEur(stats.joinupNet);
@@ -1893,6 +2506,77 @@
   document.getElementById('pill-joinup-gross').addEventListener('click', openJoinupModal);
   document.getElementById('pill-joinup-net').addEventListener('click', openJoinupModal);
   document.getElementById('close-joinup-modal').addEventListener('click', closeJoinupModal);
+
+  // Eventos modal objetivo mensual
+  document.getElementById('goal-strip').addEventListener('click', openGoalModal);
+  document.getElementById('close-goal-modal').addEventListener('click', closeGoalModal);
+
+  document.getElementById('input-goal-amount').addEventListener('input', () => {
+    document.getElementById('goal-error').textContent = '';
+    renderGoalCalendarAndPreview();
+  });
+
+  document.querySelectorAll('#goal-presets .preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('input-goal-amount').value = btn.dataset.val;
+      document.getElementById('goal-error').textContent = '';
+      renderGoalCalendarAndPreview();
+    });
+  });
+
+  document.querySelectorAll('#goal-mode-chips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      draftGoalMode = chip.dataset.mode;
+      renderGoalCalendarAndPreview();
+    });
+  });
+
+  document.getElementById('btn-cal-bcn').addEventListener('click', () => {
+    draftOffDays = new Set(getDefaultBcnOffDays(viewDate.getFullYear(), viewDate.getMonth()));
+    renderGoalCalendarAndPreview();
+  });
+
+  document.getElementById('btn-cal-clear').addEventListener('click', () => {
+    draftOffDays = new Set();
+    renderGoalCalendarAndPreview();
+  });
+
+  document.getElementById('btn-save-goal').addEventListener('click', () => {
+    const rawVal = document.getElementById('input-goal-amount').value.trim().replace(',', '.');
+    const goalAmount = parseFloat(rawVal);
+
+    if (isNaN(goalAmount) || goalAmount <= 0) {
+      document.getElementById('goal-error').textContent = 'Introduce un objetivo mensual mayor que 0.';
+      document.getElementById('input-goal-amount').focus();
+      return;
+    }
+
+    const daysInMonth = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate();
+    if (draftOffDays.size >= daysInMonth) {
+      document.getElementById('goal-error').textContent = 'Deja al menos 1 día laborable en el mes.';
+      return;
+    }
+
+    const key = getMonthKey(viewDate);
+    goalsData.defaultGoal = goalAmount;
+    goalsData.defaultMode = draftGoalMode;
+    goalsData.months[key] = {
+      goal: goalAmount,
+      mode: draftGoalMode,
+      offDays: Array.from(draftOffDays).sort((a, b) => a - b)
+    };
+    saveGoalsData();
+    render();
+    closeGoalModal();
+  });
+
+  document.getElementById('btn-clear-goal').addEventListener('click', () => {
+    const key = getMonthKey(viewDate);
+    delete goalsData.months[key];
+    saveGoalsData();
+    render();
+    closeGoalModal();
+  });
 
   document.getElementById('jm-prev-week').addEventListener('click', () => {
     joinupWeekOffset--;
