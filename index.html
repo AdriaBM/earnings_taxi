@@ -53,7 +53,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 10px;
+      padding: 12px 16px 10px;
       background-color: #141414;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
@@ -77,77 +77,118 @@
       flex: 1;
     }
 
-    /* BARRA RESUMEN SUPERIOR (DESLIZABLE) + BOTÓN RESUMEN */
-    .quick-bar {
-      display: flex;
-      align-items: center;
+    /* BARRA DE ACCIONES RÁPIDAS (EXPORTAR + ALMACENADOR) */
+    .utility-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      padding: 8px 10px;
-      background-color: #161616;
+      padding: 7px 12px;
+      background-color: #151515;
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
 
-    .quick-stats {
+    .util-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #303030;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 12px;
-      overflow-x: auto;
-      white-space: nowrap;
-      flex: 1;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-right: 4px;
+      justify-content: center;
+      gap: 6px;
     }
-    .quick-stats::-webkit-scrollbar { display: none; }
-
-    .stat-divider {
-      width: 1px;
-      height: 24px;
-      background-color: #2f2f2f;
-      flex-shrink: 0;
+    .util-btn:active {
+      background: #2c2c2c;
+    }
+    .util-btn.backup-btn {
+      border-color: rgba(77, 163, 255, 0.35);
+      color: #8cc5ff;
     }
 
-    .stat-pill {
+    /* FRANJA FIJA RESUMEN / COBROS (ESTILO JOINUP) */
+    .summary-strip {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      background: rgba(77, 163, 255, 0.07);
+      border-bottom: 1px solid rgba(77, 163, 255, 0.2);
       flex-shrink: 0;
       cursor: pointer;
+      user-select: none;
     }
-    .stat-pill span:first-child {
+    .summary-strip:active {
+      background: rgba(77, 163, 255, 0.14);
+    }
+
+    .summary-strip-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .summary-badge {
       font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--tpv);
+      background: rgba(77, 163, 255, 0.14);
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .summary-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .s-mini {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      min-width: 0;
+    }
+    .s-mini span {
+      font-size: 9.5px;
       color: var(--text-dim);
       text-transform: uppercase;
       letter-spacing: 0.2px;
     }
-    .stat-pill strong {
-      font-size: 13px;
+    .s-mini strong {
+      font-size: 12px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
+
+    .summary-strip-right {
+      font-size: 11.5px;
+      color: var(--tpv);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .c-cash { color: var(--cash); }
     .c-tpv { color: var(--tpv); }
     .c-app { color: var(--app); }
     .c-normal { color: #f0f0f0; }
     .c-subapp { color: var(--subapp); }
     .c-warn { color: var(--warn); }
-
-    .top-actions {
-      display: flex;
-      flex-shrink: 0;
-    }
-
-    .mini-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid #333;
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 11px;
-      line-height: 1.15;
-      text-align: center;
-      cursor: pointer;
-    }
 
     /* FRANJA FIJA CONTROL JOINUP */
     .joinup-strip {
@@ -330,7 +371,7 @@
 
     .trip-origin {
       color: var(--text);
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .trip-badges {
@@ -601,9 +642,13 @@
       border: 1px solid #333;
       color: var(--text);
       border-radius: 8px;
-      padding: 11px 6px;
-      font-size: 14px;
+      padding: 10px 6px;
+      font-size: 13px;
+      line-height: 1.15;
       text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       user-select: none;
     }
@@ -782,6 +827,18 @@
       cursor: pointer;
     }
 
+    .btn-secondary {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .btn-danger {
       background: rgba(224, 82, 82, 0.15);
       color: var(--danger);
@@ -798,6 +855,76 @@
       background: var(--danger);
       color: #ffffff;
     }
+
+    /* MODAL ALMACENADOR / BACKUP */
+    .backup-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-backup-main {
+      width: 100%;
+      background: rgba(77, 163, 255, 0.16);
+      border: 1px solid rgba(77, 163, 255, 0.55);
+      color: #9ed0ff;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-backup-sub {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid #383838;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .backup-paste-area {
+      display: none;
+      margin-top: 10px;
+    }
+    .backup-paste-area.open {
+      display: block;
+    }
+    .backup-textarea {
+      width: 100%;
+      min-height: 90px;
+      background: #101010;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: var(--text);
+      padding: 8px;
+      font-size: 11.5px;
+      font-family: monospace;
+      resize: vertical;
+      margin-bottom: 8px;
+    }
+    .backup-preview-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: rgba(66, 184, 116, 0.1);
+      border: 1px solid rgba(66, 184, 116, 0.45);
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .backup-preview-box.open {
+      display: block;
+    }
+    .backup-feedback {
+      margin-top: 10px;
+      font-size: 12.5px;
+      text-align: center;
+      min-height: 18px;
+    }
+    .backup-feedback.ok { color: var(--accent); }
+    .backup-feedback.err { color: var(--danger); }
 
     /* MODAL RESUMEN Y PANEL JOINUP */
     .summary-card {
@@ -1091,57 +1218,32 @@
     <button class="nav-btn" id="next-month" aria-label="Mes siguiente">&raquo;</button>
   </header>
 
-  <!-- TOTALIZADORES SUPERIORES + BOTÓN RESUMEN/EXPORTAR -->
-  <div class="quick-bar">
-    <div class="quick-stats" id="open-summary-bar" title="Desliza para ver todas las plataformas">
-      <div class="stat-pill">
-        <span>Efectivo</span>
-        <strong class="c-cash" id="q-cash">€0,00</strong>
-      </div>
-      <div class="stat-pill">
-        <span>TPV</span>
-        <strong class="c-tpv" id="q-tpv">€0,00</strong>
-      </div>
-      <div class="stat-pill">
-        <span>Vía App</span>
-        <strong class="c-app" id="q-app">€0,00</strong>
-      </div>
+  <!-- BOTONES DIRECTOS: EXPORTAR DATOS + ALMACENADOR -->
+  <div class="utility-bar">
+    <button class="util-btn" id="btn-open-export">📊 Exportar datos</button>
+    <button class="util-btn backup-btn" id="btn-open-backup">💾 Almacenador</button>
+  </div>
 
-      <div class="stat-divider"></div>
-
-      <div class="stat-pill">
-        <span>Normal</span>
-        <strong class="c-normal" id="q-normal">€0,00</strong>
-      </div>
-      <div class="stat-pill">
-        <span>Uber</span>
-        <strong class="c-subapp" id="q-uber">€0,00</strong>
-      </div>
-      <div class="stat-pill">
-        <span>Bolt</span>
-        <strong class="c-subapp" id="q-bolt">€0,00</strong>
-      </div>
-      <div class="stat-pill">
-        <span>Cabify</span>
-        <strong class="c-subapp" id="q-cabify">€0,00</strong>
-      </div>
-      <div class="stat-pill">
-        <span>Picmi</span>
-        <strong class="c-subapp" id="q-picmi">€0,00</strong>
-      </div>
-      <div class="stat-pill" id="pill-joinup-gross">
-        <span>Joinup Bruto</span>
-        <strong class="c-normal" id="q-joinup-gross">€0,00</strong>
-      </div>
-      <div class="stat-pill" id="pill-joinup-net">
-        <span>Joinup Neto</span>
-        <strong class="c-subapp" id="q-joinup-net">€0,00</strong>
+  <!-- FRANJA FIJA RESUMEN / COBROS (IGUAL QUE JOINUP) -->
+  <div class="summary-strip" id="summary-strip" title="Toca para ver el resumen por cobros y plataformas">
+    <div class="summary-strip-left">
+      <span class="summary-badge">Resumen</span>
+      <div class="summary-metrics">
+        <div class="s-mini">
+          <span>Efectivo</span>
+          <strong class="c-cash" id="q-cash">€0,00</strong>
+        </div>
+        <div class="s-mini">
+          <span>TPV</span>
+          <strong class="c-tpv" id="q-tpv">€0,00</strong>
+        </div>
+        <div class="s-mini">
+          <span>Vía App</span>
+          <strong class="c-app" id="q-app">€0,00</strong>
+        </div>
       </div>
     </div>
-
-    <div class="top-actions">
-      <button class="mini-btn" id="btn-summary">Resumen<br>Exportar</button>
-    </div>
+    <div class="summary-strip-right">Ver &rsaquo;</div>
   </div>
 
   <!-- FRANJA FIJA JOINUP (BRUTO / NETO / SEMANA) -->
@@ -1187,6 +1289,98 @@
       </div>
     </div>
   </footer>
+</div>
+
+<!-- MODAL EXPORTAR DATOS RÁPIDO -->
+<div class="modal-overlay" id="export-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="export-modal-title">Exportar datos</h2>
+      <button class="close-btn" id="close-export-modal">&times;</button>
+    </div>
+    <div class="summary-card">
+      <div class="sum-row">
+        <span>Mes seleccionado</span>
+        <strong id="exp-month-name" style="text-transform:capitalize;"></strong>
+      </div>
+      <div class="sum-row">
+        <span>Viajes a exportar</span>
+        <strong id="exp-month-count">0</strong>
+      </div>
+      <div class="sum-row total">
+        <span>Total neto del mes</span>
+        <strong class="c-cash" id="exp-month-total">€0,00</strong>
+      </div>
+    </div>
+    <div class="export-grid">
+      <button class="btn-export excel" id="btn-quick-excel">📊 Exportar Excel</button>
+      <button class="btn-export pdf" id="btn-quick-pdf">📄 Exportar PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ALMACENADOR (COPIA DE SEGURIDAD / IMPORTAR) -->
+<div class="modal-overlay" id="backup-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Almacenador (Copia de seguridad)</h2>
+      <button class="close-btn" id="close-backup-modal">&times;</button>
+    </div>
+
+    <div class="summary-card">
+      <h3>Datos guardados en este dispositivo</h3>
+      <div class="sum-row">
+        <span>Total viajes guardados</span>
+        <strong id="bk-trips-count">0</strong>
+      </div>
+      <div class="sum-row">
+        <span>Meses con objetivo guardado</span>
+        <strong id="bk-goals-count">0</strong>
+      </div>
+      <div class="sum-row">
+        <span>Última copia exportada</span>
+        <span style="color:var(--text-dim); font-size:12.5px;" id="bk-last-date">Nunca</span>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <h3>1. Guardar / Exportar copia</h3>
+      <div class="backup-actions-col">
+        <button type="button" class="btn-backup-main" id="btn-backup-export">💾 Descargar copia completa (.json)</button>
+        <button type="button" class="btn-backup-sub" id="btn-backup-copy">📋 Copiar copia al portapapeles</button>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <h3>2. Importar en este dispositivo</h3>
+      <span class="field-label" style="margin-top:0;">Modo de importación</span>
+      <div class="chip-grid cols-2" id="backup-mode-chips" style="margin-bottom:10px;">
+        <div class="chip active" data-bmode="replace">Reemplazar todo</div>
+        <div class="chip" data-bmode="merge">Combinar sin duplicar</div>
+      </div>
+
+      <input type="file" id="input-backup-file" accept=".json,application/json" style="display:none;">
+      <div class="backup-actions-col">
+        <button type="button" class="btn-backup-main" id="btn-backup-pick">📂 Seleccionar archivo de copia (.json)</button>
+        <button type="button" class="btn-backup-sub" id="btn-toggle-paste">O pegar texto de copia manualmente</button>
+      </div>
+
+      <div class="backup-paste-area" id="backup-paste-area">
+        <textarea id="input-backup-paste" class="backup-textarea" placeholder="Pega aquí el texto JSON de tu copia..."></textarea>
+        <button type="button" class="btn-backup-sub" id="btn-backup-parse-paste">Leer copia pegada</button>
+      </div>
+
+      <div class="backup-preview-box" id="backup-preview-box">
+        <div id="backup-preview-text"></div>
+        <div class="modal-actions" style="margin-top:12px;">
+          <button type="button" class="btn-secondary" id="btn-backup-cancel">Cancelar</button>
+          <button type="button" class="btn-primary" id="btn-backup-confirm">Confirmar importación</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="backup-feedback" id="backup-feedback"></div>
+  </div>
 </div>
 
 <!-- MODAL OBJETIVO MENSUAL Y DÍAS DE FIESTA -->
@@ -1273,7 +1467,7 @@
 
     <span class="field-label">Tipo / Plataforma</span>
     <div class="chip-grid" id="origin-chips">
-      <div class="chip active" data-origin="Normal">Normal</div>
+      <div class="chip active" data-origin="Servicio de calle">Servicio de calle</div>
       <div class="chip" data-origin="Uber">Uber</div>
       <div class="chip" data-origin="Bolt">Bolt</div>
       <div class="chip" data-origin="Cabify">Cabify</div>
@@ -1402,6 +1596,22 @@
     </div>
 
     <div class="summary-card">
+      <h3>Desglose por plataforma (Neto)</h3>
+      <table class="app-table">
+        <thead>
+          <tr>
+            <th>Plataforma</th>
+            <th>Vía App</th>
+            <th>TPV</th>
+            <th>Efec.</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="s-apps-body"></tbody>
+      </table>
+    </div>
+
+    <div class="summary-card">
       <h3>Control Joinup (15% + IVA hasta €2.085,26)</h3>
       <div class="sum-row">
         <span>Bruto Joinup del mes</span>
@@ -1418,22 +1628,6 @@
       <div class="joinup-status-pill" id="s-joinup-status"></div>
     </div>
 
-    <div class="summary-card">
-      <h3>Desglose por plataforma (Neto)</h3>
-      <table class="app-table">
-        <thead>
-          <tr>
-            <th>Plataforma</th>
-            <th>Vía App</th>
-            <th>TPV</th>
-            <th>Efec.</th>
-            <th>Total</th>
-          </tr>
-        </thead>
-        <tbody id="s-apps-body"></tbody>
-      </table>
-    </div>
-
     <div class="export-grid">
       <button class="btn-export excel" id="btn-export-excel">📊 Exportar Excel</button>
       <button class="btn-export pdf" id="btn-export-pdf">📄 Exportar PDF</button>
@@ -1447,6 +1641,8 @@
 <script>
   const STORAGE_KEY = 'taxi_viajes_v1';
   const GOAL_STORAGE_KEY = 'taxi_objetivos_v1';
+  const LAST_BACKUP_KEY = 'taxi_last_backup_v1';
+  const STREET_ORIGIN = 'Servicio de calle';
   const APPS = ['Uber', 'Bolt', 'Cabify', 'Picmi', 'Joinup'];
 
   // Regla Joinup: 15% comisión + 21% IVA (= 18,15%) hasta 2085,26 € brutos mensuales
@@ -1457,7 +1653,7 @@
   let goalsData = loadGoalsData();
   let viewDate = new Date();
   let editingId = null;
-  let selectedOrigin = 'Normal';
+  let selectedOrigin = STREET_ORIGIN;
   let selectedPayment = 'Efectivo';
   let selectedJoinupPersonal = false;
   let selectedJoinupPending = false;
@@ -1469,11 +1665,31 @@
   let draftGoalMode = 'dynamic';
   let draftOffDays = new Set();
 
-  // --- PERSISTENCIA ---
+  // Estado temporal del modal de almacenador/backup
+  let backupImportMode = 'replace';
+  let pendingBackupPayload = null;
+
+  // --- PERSISTENCIA Y MIGRACIÓN ---
+  function normalizeTrip(t) {
+    return {
+      ...t,
+      origin: t.origin === 'Normal' ? STREET_ORIGIN : t.origin
+    };
+  }
+
   function loadTrips() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      let migrated = false;
+      const list = parsed.map(t => {
+        if (t && t.origin === 'Normal') migrated = true;
+        return normalizeTrip(t);
+      });
+      if (migrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      return list;
     } catch (e) {
       return [];
     }
@@ -1522,6 +1738,10 @@
   function getMonthGoalConfig(date) {
     const key = getMonthKey(date);
     return goalsData.months[key] || null;
+  }
+
+  function pluralJornadas(n) {
+    return `${n} ${n === 1 ? 'jornada' : 'jornadas'}`;
   }
 
   function computeGoalMetrics(date, goalCfg, monthTrips, stats) {
@@ -1765,7 +1985,7 @@
       joinupFee: 0,
       joinupNet: 0,
       byOrigin: {
-        Normal: { App: 0, TPV: 0, Efectivo: 0, total: 0 }
+        [STREET_ORIGIN]: { App: 0, TPV: 0, Efectivo: 0, total: 0 }
       }
     };
 
@@ -1830,7 +2050,7 @@
       const extra = m.earnedMonth - m.goal;
       mainText.innerHTML = `¡Objetivo del mes cumplido! <strong class="done">+${formatEur(extra)}</strong>`;
       rightTag.innerHTML = `Meta ${formatEurRound(m.goal)} &rsaquo;`;
-      subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>${m.totalWorkDays} jornadas</span>`;
+      subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>${pluralJornadas(m.totalWorkDays)}</span>`;
       fillEl.style.width = '100%';
       return;
     }
@@ -1845,7 +2065,7 @@
         rightTag.innerHTML = m.remainingWorkDaysAfterToday > 0
           ? `Próx. día ${formatEur(m.nextDayTarget)} &rsaquo;`
           : `Faltan ${formatEur(m.remainingMonth)} &rsaquo;`;
-        subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>Quedan ${m.remainingWorkDaysAfterToday} jornadas</span>`;
+        subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>Quedan ${pluralJornadas(m.remainingWorkDaysAfterToday)}</span>`;
         fillEl.style.width = `${m.monthPct.toFixed(1)}%`;
       } else {
         if (m.missingToday > 0.005) {
@@ -1855,14 +2075,14 @@
           mainText.innerHTML = `¡Hoy cumplido! <strong class="done">+${formatEur(extraToday)}</strong>`;
         }
         rightTag.innerHTML = `Obj. hoy ${formatEur(m.todayTarget)} &rsaquo;`;
-        subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>Quedan ${m.remainingWorkDaysFromToday} jornadas</span>`;
+        subEl.innerHTML = `<span>Mes: ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>Quedan ${pluralJornadas(m.remainingWorkDaysFromToday)}</span>`;
         const dayPct = m.todayTarget > 0 ? Math.min(100, (m.earnedToday / m.todayTarget) * 100) : 100;
         fillEl.style.width = `${dayPct.toFixed(1)}%`;
       }
     } else {
       mainText.innerHTML = `Objetivo mes: <strong class="missing">faltan ${formatEur(m.remainingMonth)}</strong>`;
       rightTag.innerHTML = `${formatEur(m.baseDaily)}/día &rsaquo;`;
-      subEl.innerHTML = `<span>Llevas ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>${m.totalWorkDays} jornadas · ${m.offCount} fiestas</span>`;
+      subEl.innerHTML = `<span>Llevas ${formatEur(m.earnedMonth)} / ${formatEurRound(m.goal)}</span><span>${pluralJornadas(m.totalWorkDays)} · ${m.offCount} fiestas</span>`;
       fillEl.style.width = `${m.monthPct.toFixed(1)}%`;
     }
   }
@@ -1874,17 +2094,10 @@
     const monthTrips = getMonthTrips();
     const stats = calculateStats(monthTrips);
 
-    // Barra superior deslizable
+    // Franja fija Resumen / Cobros
     document.getElementById('q-cash').textContent = formatEur(stats.cash);
     document.getElementById('q-tpv').textContent = formatEur(stats.tpv);
     document.getElementById('q-app').textContent = formatEur(stats.viaApp);
-    document.getElementById('q-normal').textContent = formatEur(stats.byOrigin.Normal.total);
-    document.getElementById('q-uber').textContent = formatEur(stats.byOrigin.Uber.total);
-    document.getElementById('q-bolt').textContent = formatEur(stats.byOrigin.Bolt.total);
-    document.getElementById('q-cabify').textContent = formatEur(stats.byOrigin.Cabify.total);
-    document.getElementById('q-picmi').textContent = formatEur(stats.byOrigin.Picmi.total);
-    document.getElementById('q-joinup-gross').textContent = formatEur(stats.joinupGross);
-    document.getElementById('q-joinup-net').textContent = formatEur(stats.joinupNet);
 
     // Franja fija Joinup (mes visible + contador semana actual Sáb-Vie)
     document.getElementById('jb-gross').textContent = formatEur(stats.joinupGross);
@@ -1943,13 +2156,210 @@
     });
   }
 
+  // --- MODAL EXPORTAR RÁPIDO ---
+  function openExportModal() {
+    const monthTrips = getMonthTrips();
+    const stats = calculateStats(monthTrips);
+    document.getElementById('exp-month-name').textContent = formatMonthLabel(viewDate);
+    document.getElementById('exp-month-count').textContent = monthTrips.length;
+    document.getElementById('exp-month-total').textContent = formatEur(stats.totalMonth);
+    document.getElementById('export-modal').classList.add('open');
+  }
+
+  function closeExportModal() {
+    document.getElementById('export-modal').classList.remove('open');
+  }
+
+  // --- MODAL ALMACENADOR / COPIA DE SEGURIDAD ---
+  function buildBackupPayload() {
+    return {
+      app: 'ControlTaxi',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      trips,
+      goalsData
+    };
+  }
+
+  function setBackupFeedback(msg, isError = false) {
+    const el = document.getElementById('backup-feedback');
+    el.textContent = msg;
+    el.className = 'backup-feedback ' + (msg ? (isError ? 'err' : 'ok') : '');
+  }
+
+  function refreshBackupStats() {
+    document.getElementById('bk-trips-count').textContent = trips.length;
+    document.getElementById('bk-goals-count').textContent = Object.keys(goalsData.months || {}).length;
+    const lastIso = localStorage.getItem(LAST_BACKUP_KEY);
+    document.getElementById('bk-last-date').textContent = lastIso
+      ? new Date(lastIso).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })
+      : 'Nunca';
+  }
+
+  function openBackupModal() {
+    pendingBackupPayload = null;
+    document.getElementById('backup-preview-box').classList.remove('open');
+    document.getElementById('backup-paste-area').classList.remove('open');
+    document.getElementById('input-backup-paste').value = '';
+    document.getElementById('input-backup-file').value = '';
+    setBackupFeedback('');
+    refreshBackupStats();
+
+    document.querySelectorAll('#backup-mode-chips .chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.bmode === backupImportMode);
+    });
+
+    document.getElementById('backup-modal').classList.add('open');
+  }
+
+  function closeBackupModal() {
+    pendingBackupPayload = null;
+    document.getElementById('backup-modal').classList.remove('open');
+  }
+
+  function downloadBackupFile() {
+    const payload = buildBackupPayload();
+    const jsonStr = JSON.stringify(payload, null, 2);
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const fname = `control_taxi_copia_${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.json`;
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    localStorage.setItem(LAST_BACKUP_KEY, payload.exportedAt);
+    refreshBackupStats();
+    setBackupFeedback(`Copia descargada: ${fname} (${trips.length} viajes).`);
+  }
+
+  async function copyBackupToClipboard() {
+    const payload = buildBackupPayload();
+    const jsonStr = JSON.stringify(payload);
+    try {
+      await navigator.clipboard.writeText(jsonStr);
+      localStorage.setItem(LAST_BACKUP_KEY, payload.exportedAt);
+      refreshBackupStats();
+      setBackupFeedback(`Copia copiada al portapapeles (${trips.length} viajes).`);
+    } catch (e) {
+      setBackupFeedback('No se pudo copiar automáticamente. Usa "Descargar copia (.json)".', true);
+    }
+  }
+
+  function parseAndStageBackupText(rawText) {
+    setBackupFeedback('');
+    try {
+      const data = JSON.parse(rawText);
+      let incomingTrips = null;
+      let incomingGoals = null;
+
+      if (Array.isArray(data)) {
+        incomingTrips = data;
+      } else if (data && Array.isArray(data.trips)) {
+        incomingTrips = data.trips;
+        if (data.goalsData && typeof data.goalsData === 'object') {
+          incomingGoals = data.goalsData;
+        }
+      }
+
+      if (!incomingTrips) {
+        setBackupFeedback('El archivo no tiene un formato válido de Control Taxi.', true);
+        return;
+      }
+
+      const validTrips = incomingTrips
+        .filter(t => t && t.date && typeof Number(t.amount) === 'number' && !isNaN(Number(t.amount)))
+        .map(t => normalizeTrip({
+          id: t.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+          date: t.date,
+          origin: t.origin || STREET_ORIGIN,
+          payment: t.payment || 'Efectivo',
+          amount: Number(t.amount),
+          joinupPersonal: Boolean(t.joinupPersonal),
+          joinupPending: Boolean(t.joinupPending)
+        }));
+
+      const goalsCount = incomingGoals && incomingGoals.months ? Object.keys(incomingGoals.months).length : 0;
+      const exportedLabel = data.exportedAt
+        ? new Date(data.exportedAt).toLocaleString('es-ES', { dateStyle: 'short', timeStyle: 'short' })
+        : 'fecha desconocida';
+
+      pendingBackupPayload = { trips: validTrips, goalsData: incomingGoals };
+      const modeDesc = backupImportMode === 'replace'
+        ? 'Se reemplazarán los datos actuales por esta copia.'
+        : 'Se añadirán los viajes nuevos sin duplicar los ya existentes.';
+
+      document.getElementById('backup-preview-text').innerHTML = `
+        <strong>Copia lista para importar</strong><br>
+        · Viajes encontrados: <strong>${validTrips.length}</strong><br>
+        · Meses con objetivo: <strong>${goalsCount}</strong><br>
+        · Exportada: ${exportedLabel}<br>
+        <span style="color:var(--text-dim); font-size:12px;">${modeDesc}</span>
+      `;
+      document.getElementById('backup-preview-box').classList.add('open');
+    } catch (err) {
+      setBackupFeedback('Error al leer el archivo JSON. Comprueba que es una copia válida.', true);
+    }
+  }
+
+  function applyPendingBackup() {
+    if (!pendingBackupPayload) return;
+    const { trips: inTrips, goalsData: inGoals } = pendingBackupPayload;
+
+    if (backupImportMode === 'replace') {
+      trips = inTrips;
+      if (inGoals) {
+        goalsData = {
+          defaultGoal: inGoals.defaultGoal || 0,
+          defaultMode: inGoals.defaultMode || 'dynamic',
+          months: inGoals.months || {}
+        };
+      }
+    } else {
+      const existingIds = new Set(trips.map(t => String(t.id)));
+      let added = 0;
+      inTrips.forEach(t => {
+        if (!existingIds.has(String(t.id))) {
+          trips.push(t);
+          existingIds.add(String(t.id));
+          added++;
+        }
+      });
+      if (inGoals && inGoals.months) {
+        goalsData.months = { ...inGoals.months, ...(goalsData.months || {}) };
+        if (!goalsData.defaultGoal && inGoals.defaultGoal) goalsData.defaultGoal = inGoals.defaultGoal;
+      }
+      setBackupFeedback(`Importación combinada: +${added} viajes nuevos añadidos.`);
+    }
+
+    saveTrips();
+    saveGoalsData();
+    pendingBackupPayload = null;
+    document.getElementById('backup-preview-box').classList.remove('open');
+    document.getElementById('backup-paste-area').classList.remove('open');
+    document.getElementById('input-backup-paste').value = '';
+    document.getElementById('input-backup-file').value = '';
+    refreshBackupStats();
+    render();
+
+    if (backupImportMode === 'replace') {
+      setBackupFeedback(`¡Importación completada! ${trips.length} viajes cargados en este dispositivo.`);
+    }
+  }
+
   // --- MODAL OBJETIVO MENSUAL ---
   function renderGoalCalendarAndPreview() {
     const y = viewDate.getFullYear();
     const m = viewDate.getMonth();
     const daysInMonth = new Date(y, m + 1, 0).getDate();
     const firstDow = new Date(y, m, 1).getDay();
-    const offset = (firstDow + 6) % 7; // Lunes=0 .. Domingo=6
+    const offset = (firstDow + 6) % 7;
 
     const today = new Date();
     const isCurMonth = today.getFullYear() === y && today.getMonth() === m;
@@ -1980,9 +2390,8 @@
     const offCount = draftOffDays.size;
     const workDays = Math.max(0, daysInMonth - offCount);
     document.getElementById('cal-off-summary').textContent = `${offCount} días de fiesta`;
-    document.getElementById('cal-work-summary').textContent = `${workDays} jornadas laborables`;
+    document.getElementById('cal-work-summary').textContent = `${pluralJornadas(workDays)} laborables`;
 
-    // Actualizar chips modo y presets activos
     document.querySelectorAll('#goal-mode-chips .chip').forEach(c => {
       c.classList.toggle('active', c.dataset.mode === draftGoalMode);
     });
@@ -2021,7 +2430,7 @@
       } else {
         extraRow = `
           <div class="goal-calc-row">
-            <span>Objetivo hoy (${metrics.remainingWorkDaysFromToday} jorn. rest.)</span>
+            <span>Objetivo hoy (${metrics.remainingWorkDaysFromToday} rest.)</span>
             <strong class="c-cash">${formatEur(metrics.todayTarget)}</strong>
           </div>
           <div class="goal-calc-row">
@@ -2036,7 +2445,7 @@
 
     previewEl.innerHTML = `
       <div class="goal-calc-row">
-        <span>Media base del mes (${metrics.totalWorkDays} jorn.)</span>
+        <span>Media base del mes (${pluralJornadas(metrics.totalWorkDays)})</span>
         <strong>${formatEur(metrics.baseDaily)}/día</strong>
       </div>
       <div class="goal-calc-row">
@@ -2248,7 +2657,7 @@
     const viaAppChip = document.getElementById('chip-via-app');
     const payGrid = document.getElementById('payment-chips');
 
-    if (selectedOrigin === 'Normal') {
+    if (selectedOrigin === STREET_ORIGIN) {
       viaAppChip.classList.add('hidden');
       payGrid.classList.add('cols-2');
       if (selectedPayment === 'App') {
@@ -2285,7 +2694,7 @@
       if (!trip) return;
       document.getElementById('modal-title').textContent = 'Editar viaje';
       amountInput.value = Number(trip.amount).toFixed(2).replace('.', ',');
-      selectedOrigin = trip.origin;
+      selectedOrigin = trip.origin === 'Normal' ? STREET_ORIGIN : trip.origin;
       selectedPayment = trip.payment;
       selectedJoinupPersonal = Boolean(trip.joinupPersonal);
       selectedJoinupPending = Boolean(trip.joinupPending);
@@ -2294,7 +2703,7 @@
     } else {
       document.getElementById('modal-title').textContent = 'Nuevo viaje';
       amountInput.value = '';
-      selectedOrigin = 'Normal';
+      selectedOrigin = STREET_ORIGIN;
       selectedPayment = 'Efectivo';
       selectedJoinupPersonal = false;
       selectedJoinupPending = false;
@@ -2341,12 +2750,12 @@
     }
 
     const tbody = document.getElementById('s-apps-body');
-    const rows = ['Normal', ...APPS].map(name => {
-      const d = stats.byOrigin[name];
+    const rows = [STREET_ORIGIN, ...APPS].map(name => {
+      const d = stats.byOrigin[name] || { App: 0, TPV: 0, Efectivo: 0, total: 0 };
       return `
         <tr>
           <td><strong>${name}</strong></td>
-          <td class="c-app">${name === 'Normal' ? '-' : formatEur(d.App)}</td>
+          <td class="c-app">${name === STREET_ORIGIN ? '-' : formatEur(d.App)}</td>
           <td class="c-tpv">${formatEur(d.TPV)}</td>
           <td class="c-cash">${formatEur(d.Efectivo)}</td>
           <td><strong>${formatEur(d.total)}</strong></td>
@@ -2395,8 +2804,8 @@
 
     csv += '\nDESGLOSE POR PLATAFORMA (NETO)\n';
     csv += 'Plataforma;Vía App;TPV;Efectivo;Total\n';
-    ['Normal', ...APPS].forEach(name => {
-      const o = stats.byOrigin[name];
+    [STREET_ORIGIN, ...APPS].forEach(name => {
+      const o = stats.byOrigin[name] || { App: 0, TPV: 0, Efectivo: 0, total: 0 };
       csv += `${name};${fmt(o.App)};${fmt(o.TPV)};${fmt(o.Efectivo)};${fmt(o.total)}\n`;
     });
 
@@ -2417,12 +2826,12 @@
     const stats = calculateStats(monthTrips);
     const label = formatMonthLabel(viewDate);
 
-    const appRows = ['Normal', ...APPS].map(name => {
-      const o = stats.byOrigin[name];
+    const appRows = [STREET_ORIGIN, ...APPS].map(name => {
+      const o = stats.byOrigin[name] || { App: 0, TPV: 0, Efectivo: 0, total: 0 };
       return `
         <tr>
           <td>${name}</td>
-          <td class="num">${name === 'Normal' ? '-' : formatEur(o.App)}</td>
+          <td class="num">${name === STREET_ORIGIN ? '-' : formatEur(o.App)}</td>
           <td class="num">${formatEur(o.TPV)}</td>
           <td class="num">${formatEur(o.Efectivo)}</td>
           <td class="num"><strong>${formatEur(o.total)}</strong></td>
@@ -2482,6 +2891,7 @@
     `;
 
     closeSummaryModal();
+    closeExportModal();
     setTimeout(() => window.print(), 150);
   }
 
@@ -2499,12 +2909,73 @@
   document.getElementById('btn-add-trip').addEventListener('click', () => openTripModal());
   document.getElementById('close-trip-modal').addEventListener('click', closeTripModal);
 
-  document.getElementById('btn-summary').addEventListener('click', openSummaryModal);
+  document.getElementById('summary-strip').addEventListener('click', openSummaryModal);
   document.getElementById('close-summary-modal').addEventListener('click', closeSummaryModal);
 
+  document.getElementById('btn-open-export').addEventListener('click', openExportModal);
+  document.getElementById('close-export-modal').addEventListener('click', closeExportModal);
+  document.getElementById('btn-quick-excel').addEventListener('click', () => {
+    exportExcel();
+    closeExportModal();
+  });
+  document.getElementById('btn-quick-pdf').addEventListener('click', exportPDF);
+
+  // Eventos Almacenador / Backup
+  document.getElementById('btn-open-backup').addEventListener('click', openBackupModal);
+  document.getElementById('close-backup-modal').addEventListener('click', closeBackupModal);
+  document.getElementById('btn-backup-export').addEventListener('click', downloadBackupFile);
+  document.getElementById('btn-backup-copy').addEventListener('click', copyBackupToClipboard);
+
+  document.querySelectorAll('#backup-mode-chips .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      backupImportMode = chip.dataset.bmode;
+      document.querySelectorAll('#backup-mode-chips .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.bmode === backupImportMode);
+      });
+      if (pendingBackupPayload) {
+        const modeDesc = backupImportMode === 'replace'
+          ? 'Se reemplazarán los datos actuales por esta copia.'
+          : 'Se añadirán los viajes nuevos sin duplicar los ya existentes.';
+        const sub = document.querySelector('#backup-preview-text span');
+        if (sub) sub.textContent = modeDesc;
+      }
+    });
+  });
+
+  document.getElementById('btn-backup-pick').addEventListener('click', () => {
+    document.getElementById('input-backup-file').click();
+  });
+
+  document.getElementById('input-backup-file').addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => parseAndStageBackupText(String(reader.result || ''));
+    reader.onerror = () => setBackupFeedback('No se pudo leer el archivo seleccionado.', true);
+    reader.readAsText(file);
+  });
+
+  document.getElementById('btn-toggle-paste').addEventListener('click', () => {
+    document.getElementById('backup-paste-area').classList.toggle('open');
+  });
+
+  document.getElementById('btn-backup-parse-paste').addEventListener('click', () => {
+    const raw = document.getElementById('input-backup-paste').value.trim();
+    if (!raw) {
+      setBackupFeedback('Pega primero el texto de la copia.', true);
+      return;
+    }
+    parseAndStageBackupText(raw);
+  });
+
+  document.getElementById('btn-backup-confirm').addEventListener('click', applyPendingBackup);
+  document.getElementById('btn-backup-cancel').addEventListener('click', () => {
+    pendingBackupPayload = null;
+    document.getElementById('backup-preview-box').classList.remove('open');
+    document.getElementById('input-backup-file').value = '';
+  });
+
   document.getElementById('joinup-strip').addEventListener('click', openJoinupModal);
-  document.getElementById('pill-joinup-gross').addEventListener('click', openJoinupModal);
-  document.getElementById('pill-joinup-net').addEventListener('click', openJoinupModal);
   document.getElementById('close-joinup-modal').addEventListener('click', closeJoinupModal);
 
   // Eventos modal objetivo mensual
@@ -2605,7 +3076,7 @@
   document.querySelectorAll('#origin-chips .chip').forEach(chip => {
     chip.addEventListener('click', () => {
       selectedOrigin = chip.dataset.origin;
-      if (selectedOrigin !== 'Normal' && !editingId) {
+      if (selectedOrigin !== STREET_ORIGIN && !editingId) {
         selectedPayment = 'App';
       }
       updatePaymentOptions();
