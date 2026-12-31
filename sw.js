@@ -7,31 +7,34 @@ const ASSETS = [
   './icon-512.png'
 ];
 
-// Instalación resistente a fallos
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      // Promise.allSettled evita que si un archivo no carga, se cancele la instalación
-      return Promise.allSettled(
-        ASSETS.map(asset => 
-          cache.add(asset).catch(err => console.warn('No se pudo cachear:', asset, err))
-        )
-      );
-    }).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(
+        ASSETS.map(asset => cache.add(asset).catch(() => {}))
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (e) => {
   e.respondWith(
-    caches.match(e.request).then((response) => {
-      return response || fetch(e.request);
-    }).catch(() => {
-      // Si todo falla y offline no hay red, sirve el index
-      return caches.match('./index.html');
-    })
+    fetch(e.request)
+      .then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(cache => cache.put(e.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );
 });
